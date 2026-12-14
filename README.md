@@ -58,6 +58,20 @@ Each entry in the results table represents the percentage of correct answers for
 
 [benchmark.py](./benchmark.py) tests different models by generating long multiplication problems and evaluating the models' ability to solve them accurately. The process involves creating a multiplication problem, posing it to the model, and then verifying the precision of the model's answer.
 
+### Running
+
+Requires Python 3 and API keys for the providers you test. The packages are `openai`, `google-generativeai` and `anthropic` (no requirements file):
+
+```
+pip install openai google-generativeai anthropic
+export OPENAI_API_KEY=...
+export GOOGLE_API_KEY=...
+export ANTHROPIC_API_KEY=...
+python benchmark.py
+```
+
+The models, samples per length and maximum length are set at the top of `benchmark.py`; the prompts are in `question_templates.json`. The results above are from June and July 2024.
+
 ### Multiplication Context Size Estimation
 
 [Multiplication Context Size Estimation](MultiplicationContextSizeEstimation/README.md) is used to estimate the context window size needed for manual schoolbook long multiplication.
